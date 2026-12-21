@@ -1,5 +1,4 @@
 import { useId } from 'react'
-import { Play } from 'lucide-react'
 import { Note } from './Motion'
 
 // Stable droplet positions keep splatters identical across renders.
@@ -82,16 +81,12 @@ export function HeroPaint() {
   )
 }
 
-export function HeroArt({ playMotion }) {
+export function HeroArt() {
   return (
     <div className="hero-art">
       <Splat className="computer-splat" from="var(--color-cherry)" to="var(--color-magenta)" />
       <img src="/computer.webp" alt="" fetchPriority="high" width="1254" height="1254" />
-      {playMotion ? (
-        <button className="play-motion action ink bg-sun" onClick={playMotion}>
-          <Play size={15} fill="currentColor" /> Play animations
-        </button>
-      ) : <Note className="tabs-note">47 TABS OPEN</Note>}
+      <Note className="tabs-note">47 TABS OPEN</Note>
       <svg className="decor lightning" viewBox="0 0 94 124" stroke="#111" strokeWidth="5" strokeLinejoin="round">
         <path fill="#FFD600" d="M51 4L6 69L38 63L17 119L88 43L53 48L82 5Z" />
         <path fill="#fff59d" stroke="none" d="M53 9L17 59L57 18L70 10Z"/>

@@ -12,7 +12,7 @@ const art = {
 
 const spring = { type: 'spring', stiffness: 400, damping: 20 }
 
-export function ProjectCard({ project, number, active }) {
+export function ProjectCard({ project, number }) {
   const dialog = useRef(null)
   const { Icon, color } = art[project.id]
   const tilt = [1, 4].includes(number) ? -1.15 : 1.15
@@ -23,9 +23,9 @@ export function ProjectCard({ project, number, active }) {
   }
   return (
     <motion.article className="project relative flex flex-col" initial={false} animate="rest"
-      whileHover={active ? 'raised' : undefined}>
+      whileHover="raised">
       <motion.div className="window-frame ink bg-paper" aria-hidden="true" variants={frames}
-        style={{ '--frame-accent': accent }} transition={active ? spring : { duration: 0 }}>
+        style={{ '--frame-accent': accent }} transition={spring}>
         <div className={`window-title ${color}`} />
       </motion.div>
       <div className="project-bar flex items-center justify-between">

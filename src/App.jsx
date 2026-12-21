@@ -23,7 +23,7 @@ function Socials() {
   ))
 }
 
-function Header({ active }) {
+function Header() {
   const [open, setOpen] = useState(false)
   const [current, setCurrent] = useState('home')
   useEffect(() => {
@@ -58,7 +58,7 @@ function Header({ active }) {
       <div className="wrap flex items-center justify-between">
         <div className="brand flex items-center">
           <a className="logo" href="#home" aria-label="Supreme Khatiwada home" onClick={() => setOpen(false)}>SK.</a>
-          <ScrollStar active={active} />
+          <ScrollStar />
         </div>
         <nav aria-label="Main" id="navigation" className={open ? 'expanded' : ''}>
           {['Home', 'Projects', 'About', 'Contact'].map(item => (
@@ -79,7 +79,7 @@ function Header({ active }) {
   )
 }
 
-function Hero({ playMotion }) {
+function Hero() {
   return (
     <section className="hero relative" aria-label="Introduction">
       <HeroPaint />
@@ -103,7 +103,7 @@ function Hero({ playMotion }) {
             <a className="action ink bg-paper" href="#contact"><Mail /> Get in Touch</a>
           </div>
         </div>
-        <HeroArt playMotion={playMotion} />
+        <HeroArt />
       </div>
     </section>
   )
@@ -131,14 +131,14 @@ function SkillStrip({ tools = false }) {
   )
 }
 
-function Projects({ active }) {
+function Projects() {
   return (
     <section className="projects panel" id="projects">
       <PaintLayer />
       <div className="wrap relative">
         <h2 className="headline">Projects</h2>
         <div className="grid md:grid-cols-2 gap-8 lg:gap-11">
-          {projects.map((project, i) => <ProjectCard key={project.id} project={project} number={i + 1} active={active} />)}
+          {projects.map((project, i) => <ProjectCard key={project.id} project={project} number={i + 1} />)}
         </div>
       </div>
     </section>
@@ -214,14 +214,14 @@ function Contact() {
 }
 
 export default function App() {
-  const { active, root, playMotion } = useChaos()
+  const root = useChaos()
   return (
-    <div id="home" ref={root} className={active ? 'motion-active' : 'motion-reduced'}>
-      <Header active={active} />
+    <div id="home" ref={root}>
+      <Header />
       <main>
-        <Hero playMotion={playMotion} />
+        <Hero />
         <SkillStrip />
-        <Projects active={active} />
+        <Projects />
         <SkillStrip tools />
         <About />
       </main>
