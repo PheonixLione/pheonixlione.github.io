@@ -7,7 +7,7 @@ export const profile = {
     campus: 'Dhulikhel',
     period: '2024 - Present',
     classOf: 2028,
-    cgpa: 3.7,
+    cgpa: 9.25,
   },
   contact: {
     universityEmail: 'supreme0424@student.ku.edu.np',
