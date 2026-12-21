@@ -30,7 +30,7 @@ body { color: var(--color-ink); background: var(--color-paper); }
 .action:active { box-shadow: 1px 1px var(--color-ink); }
 .square { width: 45px; height: 45px; padding: 0; flex-shrink: 0; }
 .decor, .paint-layer, .paint-layer > *, .torn { position: absolute; pointer-events: none; }
-header { height: var(--header-height); border-bottom: 3px solid; background-image: linear-gradient(#fffbefed,#fffbefed),url(/grain.svg); }
+header { height: var(--header-height); border-bottom: 3px solid; background-image: linear-gradient(#fffbefed,#fffbefed),url(/grain.png); }
 header .wrap { height: 100%; }
 .logo {
   font: 400 2.9rem/1 var(--font-display);
@@ -64,13 +64,12 @@ nav > a[aria-current]::after, nav > a:hover::after, .role::after { transform: ro
   content: "";
   position: absolute;
   inset: 0;
-  background: url(/grain.svg);
-  mix-blend-mode: multiply;
+  background: url(/grain.png);
   opacity: .12;
 }
 .brush-field, .corner-paint {
   position: absolute;
-  mask: url(/brush-mask.svg) center / 100% 100% no-repeat;
+  mask: url(/brush-mask.png) center / 100% 100% no-repeat;
 }
 .brush-field {
   inset: -5% -2% -6% 43%;
@@ -193,8 +192,10 @@ h1 span:first-child { color: var(--color-sun); font-size: 1.18em; }
 .track { animation: slide 18s linear infinite; }
 .tools .track { animation-duration: 30s; animation-direction: reverse; }
 .track ul { min-width: 105vw; justify-content: space-around; }
-.strip:hover .track { animation-play-state: paused; }
-@keyframes slide { to { transform: translateX(-50%); } }
+@media (hover: hover) and (pointer: fine) {
+  .strip:hover .track { animation-play-state: paused; }
+}
+@keyframes slide { to { transform: translate3d(-50%, 0, 0); } }
 .strip li {
   white-space: nowrap;
   font: 400 clamp(1.35rem, 2.05vw, 2.1rem)/1 var(--font-display);
@@ -210,8 +211,7 @@ h1 span:first-child { color: var(--color-sun); font-size: 1.18em; }
   content: "";
   position: absolute;
   inset: 0;
-  background: url(/grain.svg);
-  mix-blend-mode: multiply;
+  background: url(/grain.png);
   opacity: .22;
   pointer-events: none;
 }

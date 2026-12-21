@@ -1,5 +1,5 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react'
-import { motion, useMotionValue, useMotionValueEvent, useScroll, useTransform } from 'framer-motion'
+import { motion, useScroll, useTransform } from 'framer-motion'
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 const subscribe = notify => {
@@ -14,21 +14,44 @@ export function useChaos() {
 
   useEffect(() => {
     if (!active) return
-    const desktop = window.matchMedia('(hover: hover) and (pointer: fine)')
-    let frame
+    const desktop = window.matchMedia('(any-hover: hover) and (any-pointer: fine)')
+    const nodes = root.current.querySelectorAll('.sticker, .splat, .spark, .curve, .lightning, .note-paper, .track, .pools, .hero-art img, .greeting-rays, .live-dot, .cursor-mark')
+    const visible = new Map()
+    function setVisible(node, show) {
+      node.classList.toggle('offscreen', !show)
+      if (!show) visible.delete(node)
+      else if (node.matches('.sticker, .splat, .spark, .curve, .lightning, .note-paper')) {
+        visible.set(node, node.matches('.note-paper') ? 2 : node.matches('.spark, .flower') ? 9 : 6)
+      }
+    }
+    const observer = typeof IntersectionObserver !== 'undefined' && new IntersectionObserver(entries => {
+      for (const entry of entries) setVisible(entry.target, entry.isIntersecting)
+    }, { rootMargin: '60px' })
+    nodes.forEach(node => observer ? observer.observe(node) : setVisible(node, true))
+
+    // Batch input and update only the painted elements, never the page root.
+    let frame, x, y
+    function draw() {
+      frame = null
+      for (const [node, depth] of visible) {
+        node.style.translate = (x * depth).toFixed(1) + 'px ' + (y * depth).toFixed(1) + 'px'
+      }
+    }
     function move(event) {
       if (!desktop.matches || event.pointerType !== 'mouse') return
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() => {
-        const style = root.current.style
-        style.setProperty('--mx', 1 - 2 * event.clientX / innerWidth)
-        style.setProperty('--my', 1 - 2 * event.clientY / innerHeight)
-      })
+      x = 1 - 2 * event.clientX / innerWidth
+      y = 1 - 2 * event.clientY / innerHeight
+      if (frame == null) frame = requestAnimationFrame(draw)
     }
     window.addEventListener('pointermove', move, { passive: true })
     return () => {
       window.removeEventListener('pointermove', move)
       cancelAnimationFrame(frame)
+      if (observer) observer.disconnect()
+      nodes.forEach(node => {
+        node.classList.remove('offscreen')
+        node.style.removeProperty('translate')
+      })
     }
   }, [active])
 
@@ -38,13 +61,9 @@ export function useChaos() {
 export function ScrollStar({ active }) {
   const { scrollYProgress } = useScroll()
   const angle = useTransform(scrollYProgress, progress => 360 * progress * (1 + 4 * progress))
-  const rotation = useMotionValue(0)
-  useMotionValueEvent(angle, 'change', value => {
-    if (active) rotation.set(value)
-  })
 
   return (
-    <motion.svg className="scroll-star" viewBox="0 0 60 60" aria-hidden="true" style={{ rotate: rotation }}>
+    <motion.svg className="scroll-star" viewBox="0 0 60 60" aria-hidden="true" style={{ rotate: active ? angle : 0 }}>
       <path stroke="currentColor" strokeWidth="3" strokeLinejoin="round" fill="var(--color-hot-pink)"
         d="M30 2L35 13 44 6 43 18 55 16 48 26 58 30 48 35 54 45 42 43 44 55 34 48 30 58 25 47 16 54 17 42 5 44 12 34 2 30 12 25 6 15 18 17 16 5 26 12Z" />
       <circle cx="30" cy="30" r="8" stroke="currentColor" strokeWidth="3" fill="var(--color-sun)"/>

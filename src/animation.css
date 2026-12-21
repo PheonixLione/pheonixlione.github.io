@@ -118,11 +118,15 @@
   padding: 3px;
   isolation: isolate;
 }
-.window-frame {
+.window-frame.ink {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: -1;
+  box-shadow: 5px 5px #111, 8px 8px var(--frame-accent);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project:hover .window-frame { box-shadow: 5px 5px #111, 13px 13px var(--frame-accent); }
 }
 .window-title {
   height: var(--title-height);
@@ -146,36 +150,45 @@
   .project > .project-bar > svg { display: none; }
 }
 
-/* Individual translate composes with keyframed transform and fixed sticker tilt. */
-.sticker, .splat, .pools, .spark, .curve, .lightning, .note-paper {
-  translate: calc(var(--mx, 0) * var(--depth, 6px)) calc(var(--my, 0) * var(--depth, 6px));
-}
-.note-paper { --depth: 2px; }
-.spark, .flower { --depth: 9px; }
-.pools { --depth: 4px; }
-@media (prefers-reduced-motion: no-preference) {
+@media not all and (prefers-reduced-motion: reduce) {
   .sticker, .spark, .curve, .lightning, .note-paper, .greeting-rays {
-    animation: wobble 1.1s steps(2, end) infinite;
+    animation: wobble 3.2s ease-in-out infinite;
   }
+  .sticker, .lightning, .spark { animation-name: float-sticker; }
+  .flower, .spark-one { animation-duration: 4.2s; }
+  .code, .spark-three { animation-duration: 3.7s; }
   .smile, .spark-two, .award-note .note-paper { animation-delay: -.32s; }
   .flower, .curve, .spark-three, .tabs-note .note-paper { animation-delay: -.65s; }
   .code, .lightning, .grade-note .note-paper { animation-delay: -.89s; }
-  .splat, .pools > path {
-    transform-box: fill-box;
+  .splat, .pools {
     transform-origin: center;
     animation: breathe 10s ease-in-out infinite;
   }
-  .pools > path:first-of-type { animation-duration: 14s; animation-delay: -7s; }
-  .pools > path:last-of-type, .green-splash { animation-duration: 12s; animation-delay: -2s; }
+  .pools { animation-duration: 14s; animation-delay: -7s; }
+  .green-splash { animation-duration: 12s; animation-delay: -2s; }
   .right-splash, .edge-ink { animation-duration: 8s; animation-delay: -4s; }
   .computer-splat, .contact-splash { animation-duration: 6s; animation-delay: -1s; }
   .live-dot { animation: signal 1.45s ease-in-out infinite; }
   .cursor-mark { animation: blink 1s step-end infinite; }
+  @media (pointer: coarse), (max-width: 740px) {
+    .hero-art img { animation: bob 4s ease-in-out infinite; }
+    /* Keep the tall section fills static on phones. The smaller splats still breathe. */
+    .pools { animation: none; }
+  }
   button.action:active { transform: translate(3px, 3px); }
   @media (hover: hover) {
     button.action:hover { animation: press .23s ease-out; }
     a.action:hover { animation: ink-pop .24s ease-out; }
   }
+}
+.offscreen { animation-play-state: paused !important; }
+@keyframes bob {
+  0%, 100% { transform: translate3d(0, 6px, 0) rotate(1deg); }
+  50% { transform: translate3d(0, -7px, 0) rotate(-1deg); }
+}
+@keyframes float-sticker {
+  0%, 100% { transform: translate3d(-1px, 5px, 0) rotate(-4deg); }
+  50% { transform: translate3d(2px, -5px, 0) rotate(4deg); }
 }
 @keyframes wobble {
   0%, 100% { transform: translate(-1px, 1px) rotate(-2deg); }
@@ -186,8 +199,8 @@
   50% { transform: scale(1.06); }
 }
 @keyframes signal {
-  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 #00e67699; }
-  55% { opacity: .45; box-shadow: 0 0 0 5px #00e67600; }
+  0%, 100% { opacity: 1; transform: scale(1); }
+  55% { opacity: .45; transform: scale(.78); }
 }
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes press {

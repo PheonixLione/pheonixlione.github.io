@@ -28,14 +28,30 @@ function Header({ active }) {
   const [current, setCurrent] = useState('home')
   useEffect(() => {
     const sections = [...document.querySelectorAll('section[id], footer[id]')]
+    let offsets, bottom
     function updateCurrent() {
-      const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2
-      const visible = sections.findLast(section => section.getBoundingClientRect().top <= innerHeight * .4)
-      setCurrent(atEnd ? 'contact' : visible?.id ?? 'home')
+      const y = window.scrollY
+      const visible = offsets.findLast(section => section.start <= y)
+      setCurrent(y >= bottom ? 'contact' : visible?.id ?? 'home')
     }
-    updateCurrent()
+    function measure() {
+      offsets = sections.map(section => ({
+        id: section.id,
+        start: section.getBoundingClientRect().top + window.scrollY - innerHeight * .4,
+      }))
+      bottom = document.documentElement.scrollHeight - innerHeight - 2
+      updateCurrent()
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(document.body)
+    window.addEventListener('resize', measure)
     window.addEventListener('scroll', updateCurrent, { passive: true })
-    return () => window.removeEventListener('scroll', updateCurrent)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', measure)
+      window.removeEventListener('scroll', updateCurrent)
+    }
   }, [])
   return (
     <header className="bg-paper fixed inset-x-0 top-0 z-20" onKeyDown={e => { if (e.key === 'Escape') setOpen(false) }}>

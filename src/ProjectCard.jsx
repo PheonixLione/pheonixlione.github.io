@@ -18,14 +18,14 @@ export function ProjectCard({ project, number, active }) {
   const tilt = [1, 4].includes(number) ? -1.15 : 1.15
   const accent = number % 2 ? '#FF1744' : '#2962FF'
   const frames = {
-    rest: { rotate: tilt, scale: 1, y: 0, boxShadow: `5px 5px 0 #111, 8px 8px 0 ${accent}` },
-    raised: { rotate: 0, scale: 1.025, y: -4, boxShadow: `5px 5px 0 #111, 13px 13px 0 ${accent}` },
+    rest: { rotate: tilt, scale: 1, y: 0 },
+    raised: { rotate: 0, scale: 1.025, y: -4 },
   }
   return (
     <motion.article className="project relative flex flex-col" initial={false} animate="rest"
       whileHover={active ? 'raised' : undefined}>
       <motion.div className="window-frame ink bg-paper" aria-hidden="true" variants={frames}
-        transition={active ? spring : { duration: 0 }}>
+        style={{ '--frame-accent': accent }} transition={active ? spring : { duration: 0 }}>
         <div className={`window-title ${color}`} />
       </motion.div>
       <div className="project-bar flex items-center justify-between">
