@@ -6,6 +6,10 @@ A single-page React portfolio built with Vite and Tailwind CSS. Fontsource serve
 
 Use Node 22.12+ and run `npm ci`, then `npm run dev`. Run `npm run build` for production and `npm run preview` to check the result.
 
+## GitHub Pages
+
+Pushes to `main` trigger `.github/workflows/pages.yml`. The workflow installs dependencies from the lockfile, builds the site with Vite and deploys only `dist/` to [pheonixlione.github.io](https://pheonixlione.github.io/). Keep the Pages source set to **GitHub Actions**. The repository root contains uncompiled JSX.
+
 ## Content and publication
 
 Edit `src/data/projects.js` for the public CV content. Private placement records and the original CV are excluded from this repository.
