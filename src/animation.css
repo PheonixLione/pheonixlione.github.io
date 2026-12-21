@@ -112,6 +112,47 @@
   .about-title .note-copy { font-size: .62rem; }
 }
 
+/* Move each inked piece as a unit so its shadows travel with it. */
+h2.pop-title {
+  display: flex;
+  justify-content: center;
+  gap: .31em;
+  white-space: nowrap;
+  filter: none;
+}
+.pop-title span {
+  transform-origin: 50% 80%;
+  text-shadow: .04em .06em #111, .085em .105em var(--color-cherry),
+    .13em .15em var(--color-cyan), .15em .17em #111;
+  animation: title-hop 1.65s ease-in-out infinite;
+  animation-delay: calc(var(--beat) * .17s);
+}
+.projects .pop-title { gap: 0; }
+.projects .pop-title span { animation-delay: calc(var(--beat) * .09s); }
+.about .pop-title span { animation: title-rock 1.4s ease-in-out infinite; }
+.about .pop-title span:last-child { animation-delay: -.7s; }
+.contact .pop-title span { animation-name: title-punch; }
+@keyframes title-hop {
+  0%, 46%, 100% { transform: none; }
+  8% { transform: translateY(.05em) scaleY(.87); }
+  21% { transform: translateY(-.24em) rotate(-7deg) scaleY(1.1); }
+  32% { transform: rotate(4deg) scaleY(.9); }
+  39% { transform: translateY(-.05em); }
+}
+@keyframes title-rock {
+  0%, 100% { transform: translateY(.04em) rotate(2deg) scaleY(.94); }
+  25% { transform: translateY(-.15em) rotate(-4deg) scale(1.045, 1.12); }
+  40% { transform: rotate(1deg) scaleY(.97); }
+  55% { transform: translateY(-.05em) rotate(-1deg); }
+}
+@keyframes title-punch {
+  0%, 60%, 100% { transform: none; }
+  10% { transform: scale(.94, .86) rotate(-3deg); }
+  23% { transform: translateY(-.18em) scale(1.06, 1.15) rotate(4deg); }
+  36% { transform: scaleY(.92) rotate(-2deg); }
+  47% { transform: translateY(-.06em) rotate(1deg); }
+}
+
 /* Spring physics apply exclusively to the background OS frame. */
 .project {
   --title-height: 72px;

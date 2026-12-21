@@ -6,7 +6,7 @@ import {
 import { profile, projects } from './data/projects'
 import { HeroArt, HeroPaint, PaintLayer, Splat, TornEdge } from './Paint'
 import { ProjectCard } from './ProjectCard'
-import { LiveStatus, Note, ScrollStar, useChaos } from './Motion'
+import { LiveStatus, Note, PopTitle, ScrollStar, useChaos } from './Motion'
 
 const { contact, education } = profile
 const socials = [
@@ -136,7 +136,7 @@ function Projects() {
     <section className="projects panel" id="projects">
       <PaintLayer />
       <div className="wrap relative">
-        <h2 className="headline">Projects</h2>
+        <PopTitle letters>Projects</PopTitle>
         <div className="grid md:grid-cols-2 gap-8 lg:gap-11">
           {projects.map((project, i) => <ProjectCard key={project.id} project={project} number={i + 1} />)}
         </div>
@@ -151,7 +151,7 @@ function About() {
       <PaintLayer />
       <div className="wrap relative">
         <div className="about-title">
-          <h2 className="headline">About me</h2>
+          <PopTitle>About me</PopTitle>
           <Note className="grade-note">{education.cgpa} CGPA</Note>
           <Note className="award-note"><Trophy size={18} /> KU DATA VIZ WINNER</Note>
         </div>
@@ -197,7 +197,7 @@ function Contact() {
         <Splat className="contact-splash" />
       </div>
       <div className="wrap relative flex flex-col items-center text-center">
-        <h2 className="headline">Get in touch</h2>
+        <PopTitle>Get in touch</PopTitle>
         <Note className="open-note" cursor={false}><LiveStatus /></Note>
         <div className="flex flex-wrap justify-center gap-5">
           {[contact.personalEmail, contact.universityEmail].map(email => (

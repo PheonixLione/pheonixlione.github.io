@@ -50,6 +50,21 @@ export function useChaos() {
   return root
 }
 
+export function PopTitle({ children, letters = false }) {
+  const parts = children.split(letters ? '' : ' ')
+  return (
+    <motion.h2 className="headline pop-title" aria-label={children}
+      initial={false} whileInView={{ scale: [0.78, 1.07, 0.96, 1], rotate: [-8, 1, -4, -3] }}
+      viewport={{ amount: 0.5 }} transition={{ duration: 0.55, ease: 'easeOut' }}>
+      {parts.map((part, index) => (
+        <span key={index} aria-hidden="true" style={{ '--beat': index }}>
+          {!letters && index > 0 ? ' ' : ''}{part}
+        </span>
+      ))}
+    </motion.h2>
+  )
+}
+
 export function ScrollStar() {
   const { scrollYProgress } = useScroll()
   const angle = useTransform(scrollYProgress, progress => 360 * progress * (1 + 4 * progress))
