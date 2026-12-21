@@ -163,7 +163,7 @@ h1 span:first-child { color: var(--color-sun); font-size: 1.18em; }
 .location svg { flex-shrink: 0; fill: var(--color-hot-pink); }
 .hero-actions { margin-top: clamp(1.6rem,2.3vw,2.35rem); }
 .hero-actions a { font-size: clamp(1rem, 1.23vw, 1.22rem); }
-.hero-actions a:first-child, .about article:first-child { --accent: var(--color-cherry); }
+.hero-actions a:first-child, .about article:first-of-type { --accent: var(--color-cherry); }
 .hero-actions a:last-child, .about article:last-child { --accent: var(--color-cobalt); }
 .hero-actions a, .about article {
   box-shadow: var(--shadow-ink), 8px 8px var(--accent);
@@ -249,6 +249,53 @@ h1 span:first-child { color: var(--color-sun); font-size: 1.18em; }
   --pool-c: var(--color-lime);
   --pool-d: var(--color-orange);
   --pool-e: var(--color-burnt);
+}
+.portrait {
+  position: relative;
+  grid-column: 1 / -1;
+  place-self: center;
+  width: min(97%, 34rem);
+  padding: .75rem;
+  rotate: -3deg;
+  box-shadow: var(--shadow-ink), 9px 9px var(--color-hot-pink);
+}
+.portrait::before {
+  content: "";
+  position: absolute;
+  width: 32%;
+  height: 1.65rem;
+  left: 34%;
+  top: -.95rem;
+  rotate: 6deg;
+  background: repeating-linear-gradient(120deg, #ffd600ed 0 8px, #fff59ded 8px 14px);
+  border-inline: 2px dashed #1118;
+}
+.portrait img {
+  width: 100%;
+  aspect-ratio: 1.7;
+  object-fit: cover;
+  object-position: 65% center;
+  border: 3px solid var(--color-ink);
+}
+.portrait figcaption {
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  gap: .6em;
+  padding-top: .75rem;
+  font: 400 clamp(.85rem, 4vw, 1.15rem)/1.2 var(--font-display);
+  letter-spacing: -.045em;
+  text-transform: uppercase;
+}
+.portrait svg { width: 1.3em; height: 1.3em; stroke-width: 2.5; }
+@media (min-width: 1200px) {
+  .about-grid { grid-template-columns: 1fr 1.15fr 1fr; gap: 2rem; }
+  .portrait { grid-column: 2; grid-row: 1; }
+  .portrait img { aspect-ratio: 1.32; }
+  .portrait figcaption { font-size: min(1.45vw, 1.3rem); }
+  .about-grid .card-body { padding: 1.35rem; font-size: 1rem; }
+  .about-grid h3 { font-size: clamp(1.35rem, 1.7vw, 1.7rem); }
 }
 .contact {
   --base: var(--color-lemon);
