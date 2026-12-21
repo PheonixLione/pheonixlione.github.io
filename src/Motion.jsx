@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useSyncExternalStore } from 'react'
 import { motion, useMotionValue, useMotionValueEvent, useScroll, useTransform } from 'framer-motion'
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -9,19 +9,8 @@ const subscribe = notify => {
 
 export function useChaos() {
   const reduced = useSyncExternalStore(subscribe, () => reducedMotion.matches)
-  const [requested, setRequested] = useState(() => {
-    try { return localStorage.getItem('portfolio-motion') !== 'calm' }
-    catch { return true }
-  })
-  const active = requested && !reduced
+  const active = !reduced
   const root = useRef(null)
-
-  function toggle() {
-    const next = !requested
-    setRequested(next)
-    try { localStorage.setItem('portfolio-motion', next ? 'on' : 'calm') }
-    catch { /* This tab still works when storage is unavailable. */ }
-  }
 
   useEffect(() => {
     if (!active) return
@@ -43,7 +32,7 @@ export function useChaos() {
     }
   }, [active])
 
-  return { active, reduced, toggle, root }
+  return { active, root }
 }
 
 export function ScrollStar({ active }) {
@@ -60,16 +49,6 @@ export function ScrollStar({ active }) {
         d="M30 2L35 13 44 6 43 18 55 16 48 26 58 30 48 35 54 45 42 43 44 55 34 48 30 58 25 47 16 54 17 42 5 44 12 34 2 30 12 25 6 15 18 17 16 5 26 12Z" />
       <circle cx="30" cy="30" r="8" stroke="currentColor" strokeWidth="3" fill="var(--color-sun)"/>
     </motion.svg>
-  )
-}
-
-export function MotionSwitch({ active, toggle, reduced }) {
-  return (
-    <button type="button" className="motion-switch ink" aria-pressed={active}
-      aria-label="Chaos animations" disabled={reduced} onClick={toggle}
-      title={reduced ? 'Calm mode follows your reduced motion setting' : active ? 'Switch to Calm' : 'Turn Chaos on'}>
-      CHAOS: <span>ON</span> / <span>CALM</span>
-    </button>
   )
 }
 

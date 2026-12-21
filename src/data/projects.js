@@ -13,6 +13,7 @@ export const profile = {
     universityEmail: 'supreme0424@student.ku.edu.np',
     personalEmail: 'suprimkhatiwoda234@gmail.com',
     linkedin: 'https://np.linkedin.com/in/supreme-khatiwada-three',
+    instagram: 'https://www.instagram.com/khatiwadasupreme67/',
     github: 'https://github.com/PheonixLione',
   },
   availability: 'Part-Time / Research Fellowship',

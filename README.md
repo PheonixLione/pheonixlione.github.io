@@ -14,7 +14,7 @@ The SEIR project offers an email request link by default. Set `VITE_SEIR_REPORT_
 
 ## Artwork
 
-The fixed header's Chaos switch pauses the CSS loops and pointer response. Its state persists in local storage. A system preference for reduced motion always takes precedence. The scroll star and window frames use Framer Motion. The animated paper, card frames and paint are separate from the text so the CV remains stationary. The 47 tabs sticker is a decorative caption.
+Animations run by default and respect the system preference for reduced motion. The scroll star and window frames use Framer Motion. The animated paper, card frames and paint are separate from the text so the CV remains stationary. The 47 tabs sticker is a decorative caption.
 
 The Tailwind theme is in `src/palette.css`. `src/Paint.jsx` provides the SVG splatters, organic fills, torn edge and illustrated accents. The raster artwork below was created with the built-in image generation tool and encoded as WebP.
 

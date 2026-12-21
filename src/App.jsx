@@ -1,17 +1,18 @@
 import { useEffect, useState } from 'react'
 import {
   ArrowDown, ArrowUp, ArrowUpRight, Github, GraduationCap, Hand,
-  Linkedin, Mail, MapPin, Menu, Trophy, X,
+  Instagram, Linkedin, Mail, MapPin, Menu, Trophy, X,
 } from 'lucide-react'
 import { profile, projects } from './data/projects'
 import { HeroArt, HeroPaint, PaintLayer, Splat, TornEdge } from './Paint'
 import { ProjectCard } from './ProjectCard'
-import { LiveStatus, MotionSwitch, Note, ScrollStar, useChaos } from './Motion'
+import { LiveStatus, Note, ScrollStar, useChaos } from './Motion'
 
 const { contact, education } = profile
 const socials = [
   { name: 'GitHub', href: contact.github, Icon: Github, color: 'bg-paper' },
   { name: 'LinkedIn', href: contact.linkedin, Icon: Linkedin, color: 'bg-cyan' },
+  { name: 'Instagram', href: contact.instagram, Icon: Instagram, color: 'bg-hot-pink' },
 ]
 
 function Socials() {
@@ -22,7 +23,7 @@ function Socials() {
   ))
 }
 
-function Header({ controls }) {
+function Header({ active }) {
   const [open, setOpen] = useState(false)
   const [current, setCurrent] = useState('home')
   useEffect(() => {
@@ -41,19 +42,17 @@ function Header({ controls }) {
       <div className="wrap flex items-center justify-between">
         <div className="brand flex items-center">
           <a className="logo" href="#home" aria-label="Supreme Khatiwada home" onClick={() => setOpen(false)}>SK.</a>
-          <ScrollStar active={controls.active} />
+          <ScrollStar active={active} />
         </div>
         <nav aria-label="Main" id="navigation" className={open ? 'expanded' : ''}>
           {['Home', 'Projects', 'About', 'Contact'].map(item => (
             <a key={item} href={`#${item.toLowerCase()}`} aria-current={current === item.toLowerCase() ? 'location' : undefined}
               onClick={() => setOpen(false)}>{item}</a>
           ))}
-          <div className="menu-socials"><Socials /></div>
         </nav>
         <div className="header-tools flex items-center">
           <LiveStatus />
-          <MotionSwitch {...controls} />
-          <div className="header-socials gap-4"><Socials /></div>
+          <div className="header-socials flex gap-4"><Socials /></div>
           <button aria-label={open ? 'Close menu' : 'Open menu'} aria-controls="navigation" aria-expanded={open}
             className="action ink square bg-sun menu" onClick={() => setOpen(!open)}>
             {open ? <X /> : <Menu />}
@@ -197,14 +196,14 @@ function Contact() {
 }
 
 export default function App() {
-  const controls = useChaos()
+  const { active, root } = useChaos()
   return (
-    <div id="home" ref={controls.root} className="overflow-x-hidden" data-motion={controls.active ? 'on' : 'calm'}>
-      <Header controls={controls} />
+    <div id="home" ref={root} className="overflow-x-hidden">
+      <Header active={active} />
       <main>
         <Hero />
         <SkillStrip />
-        <Projects active={controls.active} />
+        <Projects active={active} />
         <SkillStrip tools />
         <About />
       </main>

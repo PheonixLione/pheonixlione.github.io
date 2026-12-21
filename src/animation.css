@@ -3,8 +3,7 @@
 .brand { gap: .9rem; }
 .scroll-star { width: 38px; pointer-events: none; }
 .header-tools { gap: clamp(1rem, 1.6vw, 1.8rem); }
-.header-socials, .menu-socials { display: none; }
-.live-status, .motion-switch, .note-copy {
+.live-status, .note-copy {
   display: inline-flex;
   align-items: center;
   white-space: nowrap;
@@ -17,34 +16,12 @@
   background: var(--color-emerald);
   margin-right: .62em;
 }
-.motion-switch.ink {
-  background: white;
-  gap: .25em;
-  padding: .38rem .55rem;
-  cursor: pointer;
-  font-size: .85rem;
-  box-shadow: 4px 4px var(--color-ink);
-}
-.motion-switch span { padding: .24em .4em; border-radius: 3px; }
-.motion-switch[aria-pressed=true] span:first-child { background: var(--color-electric-lime); }
-.motion-switch[aria-pressed=false] span:last-child { background: var(--color-sky); }
-.motion-switch:not(:disabled):active { box-shadow: 1px 1px #111; }
-.motion-switch:disabled { cursor: default; }
-
-@media (min-width: 1230px), (min-width: 760px) and (max-width: 960px) {
-  .header-socials { display: flex; }
-}
-@media (max-width: 759px) {
-  nav.expanded { flex-wrap: wrap; }
-  .menu-socials { display: flex; justify-content: center; gap: 1rem; width: 100%; }
-}
 @media (max-width: 1160px) {
   header .wrap { width: 93%; }
   .header-tools { gap: .8rem; }
   .brand { gap: .5rem; }
   .scroll-star { width: 30px; }
   header .live-status { font-size: .7rem; }
-  .motion-switch.ink { font-size: .76rem; }
 }
 @media (max-width: 960px) {
   :root { --header-height: 72px; }
@@ -53,6 +30,7 @@
 }
 @media (max-width: 615px) {
   :root { --header-height: 94px; }
+  header .header-socials { gap: .6rem; }
   #home header { padding-top: 23px; }
   .header-tools { gap: .8rem; }
   header .live-status {
@@ -65,12 +43,10 @@
     letter-spacing: .04em;
   }
   .brand { gap: .35rem; }
-  .motion-switch.ink { padding: .36rem .45rem; }
 }
 @media (max-width: 365px) {
   .scroll-star { width: 22px; }
   .header-tools { gap: .65rem; }
-  .motion-switch.ink { font-size: .68rem; padding-inline: .26rem; }
   .brand .logo { font-size: 2rem; }
 }
 
@@ -195,10 +171,10 @@
   .computer-splat, .contact-splash { animation-duration: 6s; animation-delay: -1s; }
   .live-dot { animation: signal 1.45s ease-in-out infinite; }
   .cursor-mark { animation: blink 1s step-end infinite; }
-  [data-motion=on] button.action:active { transform: translate(3px, 3px); }
+  button.action:active { transform: translate(3px, 3px); }
   @media (hover: hover) {
-    [data-motion=on] button.action:hover { animation: press .23s ease-out; }
-    [data-motion=on] a.action:hover { animation: ink-pop .24s ease-out; }
+    button.action:hover { animation: press .23s ease-out; }
+    a.action:hover { animation: ink-pop .24s ease-out; }
   }
 }
 @keyframes wobble {
@@ -224,10 +200,3 @@
   28% { box-shadow: 3px 3px var(--color-ink), 5px 4px var(--color-hot-pink); }
   65% { box-shadow: 7px 5px var(--color-ink), 9px 8px var(--color-cyan); }
 }
-html:has([data-motion=calm]) { scroll-behavior: auto; }
-#home[data-motion=calm] * {
-  animation-play-state: paused;
-  transition: none;
-}
-#home[data-motion=calm] .cursor-mark,
-#home[data-motion=calm] .live-dot { animation: none; }
