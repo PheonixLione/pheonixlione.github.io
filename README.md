@@ -18,7 +18,7 @@ The SEIR project offers an email request link by default. Set `VITE_SEIR_REPORT_
 
 ## Artwork
 
-Animations run by default. Visitors with reduced motion enabled can tap Play animations on the illustrated computer to opt in for this page view. The scroll star and window frames use Framer Motion. The animated paper, card frames and paint are separate from the text so the CV remains stationary. The 47 tabs sticker is a decorative caption.
+Animations run by default. Visitors with reduced motion enabled can tap Play animations on the illustrated computer to remember their choice in this browser. Open ?motion=play to opt in directly or ?motion=system to restore the system preference. The scroll star and window frames use Framer Motion. The animated paper, card frames and paint are separate from the text so the CV remains stationary. The 47 tabs sticker is a decorative caption.
 
 The Tailwind theme is in `src/palette.css`. `src/Paint.jsx` provides the SVG splatters, organic fills, torn edge and illustrated accents. The raster artwork below was created with the built-in image generation tool and encoded as WebP.
 

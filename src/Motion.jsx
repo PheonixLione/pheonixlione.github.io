@@ -2,6 +2,20 @@ import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+const motionKey = 'portfolio.motion'
+
+function initialOptIn() {
+  if (!reducedMotion.matches) return false
+  const choice = new URLSearchParams(location.search).get('motion')
+  if (choice === 'play') return true
+  if (choice === 'system') return false
+  try {
+    return localStorage.getItem(motionKey) === 'play'
+  } catch {
+    return false
+  }
+}
+
 const subscribe = notify => {
   reducedMotion.addEventListener('change', notify)
   return () => reducedMotion.removeEventListener('change', notify)
@@ -9,11 +23,23 @@ const subscribe = notify => {
 
 export function useChaos() {
   const reduced = useSyncExternalStore(subscribe, () => reducedMotion.matches)
-  const [optedIn, setOptedIn] = useState(false)
+  const [optedIn, setOptedIn] = useState(initialOptIn)
   const active = !reduced || optedIn
   useEffect(() => {
     if (!reduced) setOptedIn(false)
-  }, [reduced])
+    try {
+      if (reduced && optedIn) localStorage.setItem(motionKey, 'play')
+      else localStorage.removeItem(motionKey)
+    } catch {
+      // Private browsing may allow only an in-memory choice.
+    }
+    // Don't pass a personal motion override along when sharing the page.
+    const url = new URL(location.href)
+    if (['play', 'system'].includes(url.searchParams.get('motion'))) {
+      url.searchParams.delete('motion')
+      history.replaceState(history.state, '', url)
+    }
+  }, [reduced, optedIn])
   const root = useRef(null)
 
   useEffect(() => {
