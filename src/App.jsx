@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
   ArrowDown, ArrowUp, ArrowUpRight, Github, GraduationCap, Hand,
-  Instagram, Linkedin, Mail, MapPin, Menu, Star, Trophy, X,
+  Instagram, Linkedin, Mail, MapPin, Menu, Trophy, X,
 } from 'lucide-react'
 import { profile, projects } from './data/projects'
 import { HeroArt, HeroPaint, PaintLayer, Splat, TornEdge } from './Paint'
@@ -159,11 +159,7 @@ function About() {
           <figure className="portrait ink bg-paper">
             <img src="/supreme-khatiwada.jpg" width="1268" height="724" loading="lazy"
               alt={`${profile.name} wearing sunglasses in front of snow-covered mountains`} />
-            <figcaption>
-              <Star aria-hidden="true" fill="var(--color-sun)" />
-              {profile.name}
-              <Star aria-hidden="true" fill="var(--color-hot-pink)" />
-            </figcaption>
+            <figcaption>Taken on the Mardi Himal trek</figcaption>
           </figure>
           <article className="ink bg-paper card-body">
             <GraduationCap size={42} className="mb-4"/>
