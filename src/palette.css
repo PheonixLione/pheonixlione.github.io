@@ -1,0 +1,33 @@
+@theme static {
+  --font-display: "Archivo Black", sans-serif;
+  --font-mono: "Space Mono", monospace;
+  --font-sans: "Inter Variable", sans-serif;
+
+  --color-ink: #111111;
+  --color-paper: #fffbef;
+  --color-cherry: #FF1744;
+  --color-crimson: #B71C1C;
+  --color-coral: #FF5252;
+  --color-blush: #FF80AB;
+  --color-orange: #FF6D00;
+  --color-tangerine: #FF6B00;
+  --color-electric-lime: #C8FF00;
+  --color-pop-purple: #9B5DE5;
+  --color-hot-pink: #FF3EB5;
+  --color-burnt: #E65100;
+  --color-sun: #FFD600;
+  --color-lemon: #FFF59D;
+  --color-lime: #C6FF00;
+  --color-emerald: #00E676;
+  --color-teal: #00695C;
+  --color-mint: #B9F6CA;
+  --color-cyan: #00E5FF;
+  --color-cobalt: #2962FF;
+  --color-indigo: #1A237E;
+  --color-sky: #80D8FF;
+  --color-magenta: #FF007F;
+  --color-purple: #AA00FF;
+  --color-violet: #4A148C;
+  --color-lavender: #EA80FC;
+  --shadow-ink: 5px 5px 0px #111111;
+}

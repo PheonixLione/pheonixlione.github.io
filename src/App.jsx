@@ -1,0 +1,214 @@
+import { useEffect, useState } from 'react'
+import {
+  ArrowDown, ArrowUp, ArrowUpRight, Github, GraduationCap, Hand,
+  Linkedin, Mail, MapPin, Menu, Trophy, X,
+} from 'lucide-react'
+import { profile, projects } from './data/projects'
+import { HeroArt, HeroPaint, PaintLayer, Splat, TornEdge } from './Paint'
+import { ProjectCard } from './ProjectCard'
+import { LiveStatus, MotionSwitch, Note, ScrollStar, useChaos } from './Motion'
+
+const { contact, education } = profile
+const socials = [
+  { name: 'GitHub', href: contact.github, Icon: Github, color: 'bg-paper' },
+  { name: 'LinkedIn', href: contact.linkedin, Icon: Linkedin, color: 'bg-cyan' },
+]
+
+function Socials() {
+  return socials.map(({ name, href, Icon, color }) => (
+    <a className={`ink action square ${color}`} key={name} href={href} aria-label={name} target="_blank" rel="noreferrer">
+      <Icon size={23} strokeWidth={2.5} />
+    </a>
+  ))
+}
+
+function Header({ controls }) {
+  const [open, setOpen] = useState(false)
+  const [current, setCurrent] = useState('home')
+  useEffect(() => {
+    const sections = [...document.querySelectorAll('section[id], footer[id]')]
+    function updateCurrent() {
+      const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2
+      const visible = sections.findLast(section => section.getBoundingClientRect().top <= innerHeight * .4)
+      setCurrent(atEnd ? 'contact' : visible?.id ?? 'home')
+    }
+    updateCurrent()
+    window.addEventListener('scroll', updateCurrent, { passive: true })
+    return () => window.removeEventListener('scroll', updateCurrent)
+  }, [])
+  return (
+    <header className="bg-paper fixed inset-x-0 top-0 z-20" onKeyDown={e => { if (e.key === 'Escape') setOpen(false) }}>
+      <div className="wrap flex items-center justify-between">
+        <div className="brand flex items-center">
+          <a className="logo" href="#home" aria-label="Supreme Khatiwada home" onClick={() => setOpen(false)}>SK.</a>
+          <ScrollStar active={controls.active} />
+        </div>
+        <nav aria-label="Main" id="navigation" className={open ? 'expanded' : ''}>
+          {['Home', 'Projects', 'About', 'Contact'].map(item => (
+            <a key={item} href={`#${item.toLowerCase()}`} aria-current={current === item.toLowerCase() ? 'location' : undefined}
+              onClick={() => setOpen(false)}>{item}</a>
+          ))}
+          <div className="menu-socials"><Socials /></div>
+        </nav>
+        <div className="header-tools flex items-center">
+          <LiveStatus />
+          <MotionSwitch {...controls} />
+          <div className="header-socials gap-4"><Socials /></div>
+          <button aria-label={open ? 'Close menu' : 'Open menu'} aria-controls="navigation" aria-expanded={open}
+            className="action ink square bg-sun menu" onClick={() => setOpen(!open)}>
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
+      </div>
+    </header>
+  )
+}
+
+function Hero() {
+  return (
+    <section className="hero relative" aria-label="Introduction">
+      <HeroPaint />
+      <div className="wrap relative flex items-center">
+        <div className="intro">
+          <div className="hello ink bg-hot-pink">
+            <Hand size={23} strokeWidth={2.3} className="-rotate-25" /> Hey, I'm
+            <svg className="decor greeting-rays" aria-hidden="true" viewBox="0 0 43 43" stroke="#111" strokeWidth="5" strokeLinecap="round">
+              <path d="M31 17L26 4M20 24L6 12M15 34L3 32" />
+            </svg>
+          </div>
+          <h1 className="headline">
+            {profile.name.split(' ').map(part => <span key={part}>{part} </span>)}
+          </h1>
+          <div className="bio">
+            <p className="role">Data Science Student</p>
+            <p className="location flex items-center gap-2"><MapPin size={21} strokeWidth={2.6} />{education.institution} · {education.campus}, Nepal</p>
+          </div>
+          <div className="hero-actions flex flex-wrap gap-5">
+            <a className="action ink bg-cyan" href="#projects">View Projects <ArrowDown /></a>
+            <a className="action ink bg-paper" href="#contact"><Mail /> Get in Touch</a>
+          </div>
+        </div>
+        <HeroArt />
+      </div>
+    </section>
+  )
+}
+
+const toolkit = [...new Set(projects.flatMap(project => project.technologies))]
+
+function SkillStrip({ tools = false }) {
+  return (
+    <div className={`strip relative z-10 ${tools ? 'tools' : 'skills'}`} aria-hidden="true">
+      <div className="track flex w-max">
+        {[0, 1].map(copy => (
+          <ul className="flex" key={copy} aria-hidden={copy === 1}>
+            {(tools ? toolkit : profile.competencies).map(skill => (
+              <li key={skill} className="flex items-center">
+                <svg aria-hidden="true" viewBox="0 0 40 40" stroke="var(--color-ink)" strokeWidth="2.4" strokeLinejoin="round">
+                  <path d="M20 2L23 14L33 7L26 17L38 20L26 23L33 33L23 26L20 38L17 26L7 33L14 23L2 20L14 17L7 7L17 14Z"/>
+                </svg>{skill}
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function Projects({ active }) {
+  return (
+    <section className="projects panel" id="projects">
+      <PaintLayer />
+      <div className="wrap relative">
+        <h2 className="headline">Projects</h2>
+        <div className="grid md:grid-cols-2 gap-8 lg:gap-11">
+          {projects.map((project, i) => <ProjectCard key={project.id} project={project} number={i + 1} active={active} />)}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function About() {
+  return (
+    <section className="about panel" id="about">
+      <PaintLayer />
+      <div className="wrap relative">
+        <div className="about-title">
+          <h2 className="headline">About me</h2>
+          <Note className="grade-note">{education.cgpa} CGPA</Note>
+          <Note className="award-note"><Trophy size={18} /> KU DATA VIZ WINNER</Note>
+        </div>
+        <div className="grid md:grid-cols-2 gap-8 lg:gap-11">
+          <article className="ink bg-paper card-body">
+            <GraduationCap size={42} className="mb-4"/>
+            <h3>{education.degree}</h3>
+            <p className="mt-4">{education.institution}, {education.campus}</p>
+            <p className="font-mono mt-1">{education.period}</p>
+            <div className="flex flex-wrap gap-4 mt-6">
+              <span className="metric ink bg-lime">CGPA {education.cgpa}</span>
+              <span className="metric ink bg-blush">Class of {education.classOf}</span>
+            </div>
+            {profile.awards.map(award => (
+              <div key={award.title} className="flex gap-4 items-center mt-9 pt-6 border-t-2">
+                <Trophy size={36} className="shrink-0" fill="#FFD600" />
+                <div><strong>{award.title}</strong><p>{award.institution} · {award.year}</p></div>
+              </div>
+            ))}
+          </article>
+          <article className="ink bg-paper card-body">
+            <h3>Skills & languages</h3>
+            <p className="mt-4">{profile.competencies.join(' · ')}</p>
+            <div className="mt-5">
+              {profile.languages.map(lang => <p key={lang.name}><strong>{lang.name}</strong> — {lang.proficiency}</p>)}
+            </div>
+            <h4>Availability</h4>
+            <p>{profile.availability}</p>
+            <p>Mode — {profile.mode}</p>
+            <p>{profile.mobility}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Contact() {
+  return (
+    <footer className="contact panel" id="contact">
+      <TornEdge />
+      <Splat className="contact-splash" />
+      <div className="wrap relative flex flex-col items-center text-center">
+        <h2 className="headline">Get in touch</h2>
+        <Note className="open-note" cursor={false}><LiveStatus /></Note>
+        <div className="flex flex-wrap justify-center gap-5">
+          {[contact.personalEmail, contact.universityEmail].map(email => (
+            <a className="ink action bg-paper" href={`mailto:${email}`} key={email}>{email}<ArrowUpRight /></a>
+          ))}
+        </div>
+        <div className="flex items-center gap-4 mt-9">
+          <Socials />
+          <a className="ink action square bg-sun" href="#home" aria-label="Back to top"><ArrowUp size={22} /></a>
+        </div>
+      </div>
+    </footer>
+  )
+}
+
+export default function App() {
+  const controls = useChaos()
+  return (
+    <div id="home" ref={controls.root} className="overflow-x-hidden" data-motion={controls.active ? 'on' : 'calm'}>
+      <Header controls={controls} />
+      <main>
+        <Hero />
+        <SkillStrip />
+        <Projects active={controls.active} />
+        <SkillStrip tools />
+        <About />
+      </main>
+      <Contact />
+    </div>
+  )
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="none">
+  <filter id="bristles" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".017 .13" numOctaves="3" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="44" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <g fill="white" filter="url(#bristles)" transform="rotate(-34 400 300)">
+    <path d="M80 200L304 218L194 222L335 234L124 247L185 265L150 275L430 276L133 307L247 313L133 338L14 382L124 388L-40 423L-36 810L1200 800L1200 120L493 140L654 165L390 176L453 186Z"/>
+    <path d="M24 183H460V190ZM28 249H327V255ZM50 310H241V323ZM86 341H176V347ZM331 159H593V165ZM73 282H370V290Z"/>
+  </g>
+</svg>
