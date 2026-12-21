@@ -79,7 +79,7 @@ function Header({ active }) {
   )
 }
 
-function Hero() {
+function Hero({ playMotion }) {
   return (
     <section className="hero relative" aria-label="Introduction">
       <HeroPaint />
@@ -103,7 +103,7 @@ function Hero() {
             <a className="action ink bg-paper" href="#contact"><Mail /> Get in Touch</a>
           </div>
         </div>
-        <HeroArt />
+        <HeroArt playMotion={playMotion} />
       </div>
     </section>
   )
@@ -193,7 +193,9 @@ function Contact() {
   return (
     <footer className="contact panel" id="contact">
       <TornEdge />
-      <Splat className="contact-splash" />
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+        <Splat className="contact-splash" />
+      </div>
       <div className="wrap relative flex flex-col items-center text-center">
         <h2 className="headline">Get in touch</h2>
         <Note className="open-note" cursor={false}><LiveStatus /></Note>
@@ -212,12 +214,12 @@ function Contact() {
 }
 
 export default function App() {
-  const { active, root } = useChaos()
+  const { active, root, playMotion } = useChaos()
   return (
-    <div id="home" ref={root} className="overflow-x-hidden">
+    <div id="home" ref={root} className={active ? 'motion-active' : 'motion-reduced'}>
       <Header active={active} />
       <main>
-        <Hero />
+        <Hero playMotion={playMotion} />
         <SkillStrip />
         <Projects active={active} />
         <SkillStrip tools />

@@ -4,7 +4,10 @@
 
 html { scroll-behavior: smooth; scroll-padding-top: var(--header-height); }
 body { color: var(--color-ink); background: var(--color-paper); }
-#home { padding-top: var(--header-height); }
+/* Only the document scrolls. overflow-x:hidden here also creates a vertical scrollport. */
+#home { padding-top: var(--header-height); overflow-x: clip; }
+html, body, dialog.ink { scrollbar-width: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar, dialog.ink::-webkit-scrollbar { display: none; }
 ::selection { background: var(--color-ink); color: var(--color-lime); }
 :focus-visible { outline: 4px solid var(--color-cobalt); outline-offset: 6px; }
 .wrap { width: min(86%, 1340px); margin-inline: auto; }
@@ -357,6 +360,5 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .track { animation: none; }
   .action, nav a::after { transition: none; }
 }

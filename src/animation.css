@@ -150,36 +150,48 @@
   .project > .project-bar > svg { display: none; }
 }
 
-@media not all and (prefers-reduced-motion: reduce) {
-  .sticker, .spark, .curve, .lightning, .note-paper, .greeting-rays {
-    animation: wobble 3.2s ease-in-out infinite;
-  }
-  .sticker, .lightning, .spark { animation-name: float-sticker; }
-  .flower, .spark-one { animation-duration: 4.2s; }
-  .code, .spark-three { animation-duration: 3.7s; }
-  .smile, .spark-two, .award-note .note-paper { animation-delay: -.32s; }
-  .flower, .curve, .spark-three, .tabs-note .note-paper { animation-delay: -.65s; }
-  .code, .lightning, .grade-note .note-paper { animation-delay: -.89s; }
-  .splat, .pools {
-    transform-origin: center;
-    animation: breathe 10s ease-in-out infinite;
-  }
-  .pools { animation-duration: 14s; animation-delay: -7s; }
-  .green-splash { animation-duration: 12s; animation-delay: -2s; }
-  .right-splash, .edge-ink { animation-duration: 8s; animation-delay: -4s; }
-  .computer-splat, .contact-splash { animation-duration: 6s; animation-delay: -1s; }
-  .live-dot { animation: signal 1.45s ease-in-out infinite; }
-  .cursor-mark { animation: blink 1s step-end infinite; }
-  @media (pointer: coarse), (max-width: 740px) {
-    .hero-art img { animation: bob 4s ease-in-out infinite; }
-    /* Keep the tall section fills static on phones. The smaller splats still breathe. */
-    .pools { animation: none; }
-  }
-  button.action:active { transform: translate(3px, 3px); }
-  @media (hover: hover) {
-    button.action:hover { animation: press .23s ease-out; }
-    a.action:hover { animation: ink-pop .24s ease-out; }
-  }
+.motion-reduced .track { animation: none; }
+.action.play-motion {
+  position: absolute;
+  bottom: -3%;
+  left: 5%;
+  z-index: 2;
+  padding: .7em;
+  min-height: 44px;
+  font-size: clamp(.75rem, 1.1vw, 1rem);
+  rotate: -4deg;
+}
+@media (max-width: 1040px) {
+  .action.play-motion { left: -6%; bottom: -6%; }
+}
+.motion-active .sticker, .motion-active .spark, .motion-active .curve, .motion-active .lightning, .motion-active .note-paper, .motion-active .greeting-rays {
+  animation: wobble 3.2s ease-in-out infinite;
+}
+.motion-active .sticker, .motion-active .lightning, .motion-active .spark { animation-name: float-sticker; }
+.motion-active .flower, .motion-active .spark-one { animation-duration: 4.2s; }
+.motion-active .code, .motion-active .spark-three { animation-duration: 3.7s; }
+.motion-active .smile, .motion-active .spark-two, .motion-active .award-note .note-paper { animation-delay: -.32s; }
+.motion-active .flower, .motion-active .curve, .motion-active .spark-three, .motion-active .tabs-note .note-paper { animation-delay: -.65s; }
+.motion-active .code, .motion-active .lightning, .motion-active .grade-note .note-paper { animation-delay: -.89s; }
+.motion-active .splat, .motion-active .pools {
+  transform-origin: center;
+  animation: breathe 10s ease-in-out infinite;
+}
+.motion-active .pools { animation-duration: 14s; animation-delay: -7s; }
+.motion-active .green-splash { animation-duration: 12s; animation-delay: -2s; }
+.motion-active .right-splash, .motion-active .edge-ink { animation-duration: 8s; animation-delay: -4s; }
+.motion-active .computer-splat, .motion-active .contact-splash { animation-duration: 6s; animation-delay: -1s; }
+.motion-active .live-dot { animation: signal 1.45s ease-in-out infinite; }
+.motion-active .cursor-mark { animation: blink 1s step-end infinite; }
+@media (pointer: coarse), (max-width: 740px) {
+  .motion-active .hero-art img { animation: bob 4s ease-in-out infinite; }
+  /* Keep the tall section fills static on phones. The smaller splats still breathe. */
+  .motion-active .pools { animation: none; }
+}
+.motion-active button.action:active { transform: translate(3px, 3px); }
+@media (hover: hover) {
+  .motion-active button.action:hover { animation: press .23s ease-out; }
+  .motion-active a.action:hover { animation: ink-pop .24s ease-out; }
 }
 .offscreen { animation-play-state: paused !important; }
 @keyframes bob {

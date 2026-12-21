@@ -1,4 +1,4 @@
-import { useEffect, useRef, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -9,7 +9,11 @@ const subscribe = notify => {
 
 export function useChaos() {
   const reduced = useSyncExternalStore(subscribe, () => reducedMotion.matches)
-  const active = !reduced
+  const [optedIn, setOptedIn] = useState(false)
+  const active = !reduced || optedIn
+  useEffect(() => {
+    if (!reduced) setOptedIn(false)
+  }, [reduced])
   const root = useRef(null)
 
   useEffect(() => {
@@ -18,7 +22,8 @@ export function useChaos() {
     const nodes = root.current.querySelectorAll('.sticker, .splat, .spark, .curve, .lightning, .note-paper, .track, .pools, .hero-art img, .greeting-rays, .live-dot, .cursor-mark')
     const visible = new Map()
     function setVisible(node, show) {
-      node.classList.toggle('offscreen', !show)
+      // Mobile browsers may report stale intersections after restoring a tab.
+      node.classList.toggle('offscreen', !show && desktop.matches)
       if (!show) visible.delete(node)
       else if (node.matches('.sticker, .splat, .spark, .curve, .lightning, .note-paper')) {
         visible.set(node, node.matches('.note-paper') ? 2 : node.matches('.spark, .flower') ? 9 : 6)
@@ -55,7 +60,7 @@ export function useChaos() {
     }
   }, [active])
 
-  return { active, root }
+  return { active, root, playMotion: active ? null : () => setOptedIn(true) }
 }
 
 export function ScrollStar({ active }) {
